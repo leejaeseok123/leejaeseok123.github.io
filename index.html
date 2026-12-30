@@ -3,109 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaeseok Lee | Wireless Communications</title>
+  <title>Jaeseok Lee | CV</title>
   <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #faf9f5; color: #172e2b; font: 17px/1.65 Arial, sans-serif }
-    main { max-width: 1050px; margin: auto; padding: 0 6% }
-    header, footer { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; gap: 16px; flex-wrap: wrap }
-    header { border-bottom: 1px solid #cbd4ce; font-size: 15px }
-    a { color: #006958; text-underline-offset: 5px }
-    a:hover { color: #91401e }
-    nav { display: flex; gap: 22px }
-    nav a { text-decoration: none }
-    article { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 5%; padding: 74px 0 }
-    h1,h2,h3 { margin: 0; font-family: Georgia, serif; font-weight: normal; line-height: 1.14 }
-    h1 { font-size: clamp(58px, 8vw, 92px); letter-spacing: -.055em }
-    h2 { font-size: 29px }
-    h3 { font-size: 24px; margin-bottom: 10px }
-    p { margin: 10px 0 18px }
-    small,footer { color: #526663; font-size: 14px }
-    canvas { width: 100%; aspect-ratio: 1 }
-    section { border-top: 1px solid #cbd4ce; display: grid; grid-template-columns: 28% 1fr; padding: 32px 0; gap: 16px }
-    section p { margin: 6px 0 }
-    footer { border-top: 1px solid #cbd4ce }
-    @media(max-width: 700px) {
-      article,section { grid-template-columns: 1fr }
-      article { padding: 40px 0; gap: 22px }
-      canvas { width: 65%; justify-self: center }
-      nav { gap: 13px }
+    body { max-width: 800px; margin: 0 auto; padding: 36px 6%; color: #202124; background: white; font: 17px/1.5 "Times New Roman", Times, serif }
+    header { text-align: center }
+    h1 { font-size: 34px; margin: 0; line-height: 1.2 }
+    a { color: #194f86; text-underline-offset: 3px }
+    h2 { font-size: 17px; letter-spacing: .045em; text-transform: uppercase; margin: 24px 0 8px; border-bottom: 1px solid #555; padding-bottom: 2px }
+    p, ul { margin: 4px 0 }
+    ul { padding-left: 22px }
+    .row { display: flex; justify-content: space-between; gap: 0 16px; flex-wrap: wrap }
+    .row strong { flex: 1 1 70% }
+    small { font-size: 15px }
+    @media (max-width: 540px) {
+      body { padding: 24px 5%; font-size: 16px }
+      .row { flex-direction: column }
+      .row strong { flex: auto }
+    }
+    @media print {
+      body { padding: 0; font-size: 11pt }
+      a { color: inherit; text-decoration: none }
+      section { break-inside: avoid }
     }
   </style>
 </head>
 <body>
-<main>
   <header>
-    <strong>Jaeseok Lee</strong>
-    <nav><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+    <h1>Jaeseok Lee</h1>
+    <a href="mailto:1st.jaeseok@gmail.com">1st.jaeseok@gmail.com</a>
   </header>
-  <article>
-    <div>
-      <h1>Jaeseok Lee</h1>
-      <p>Undergraduate in Artificial Intelligence<br>Gachon University, South Korea</p>
-      <p>Working with wireless data as an undergraduate researcher sparked my interest in mobile networks. I’m exploring how AI can improve wireless communications, particularly in radio access networks (AI-RAN).</p>
-      <a href="mailto:1st.jaeseok@gmail.com">1st.jaeseok@gmail.com</a>
-    </div>
-    <canvas width="800" height="800" role="img" aria-label="Illustrative antenna array radiation pattern"></canvas>
-  </article>
-  <section id="research">
-    <h2>Research</h2>
-    <div>
-      <h3>BeamDiff: Sensing-Aware Diffusion for Wi-Fi Beamforming Feedback Augmentation</h3>
-      <p>Seunggyu Han, <strong>Jaeseok Lee</strong>, Wonwoo Jang, Wonjun Lee, and Hoorin Park</p>
-    </div>
-  </section>
-  <section id="experience">
-    <h2>Experience</h2>
-    <div>
-      <h3>Undergraduate Researcher</h3>
-      <small>NetLab, Gachon University · 2026</small>
-      <p>Assisted with experiments and drafted a subsection of a research paper for the IITP SW StarLab project <em>Service Continuity-Oriented Edge Continuum SW Framework</em>.</p>
-    </div>
-  </section>
-  <section id="education">
-    <h2>Education</h2>
-    <div>
-      <h3>Gachon University</h3>
-      <p>B.E. in Artificial Intelligence, in progress</p>
-      <small>March 2022 – present · Seongnam, South Korea</small>
-    </div>
-  </section>
-  <footer>Jaeseok Lee <a href="mailto:1st.jaeseok@gmail.com">Email me ↗</a></footer>
-</main>
-<script>
-  const ctx = document.querySelector('canvas').getContext('2d');
-  ctx.translate(400, 400);
-  ctx.strokeStyle = '#bdcec5';
-  ctx.lineWidth = 2;
-  for (let radius = 90; radius <= 360; radius += 90) {
-    ctx.beginPath();
-    ctx.arc(0, 0, radius, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  for (let i = 0; i < 12; i++) {
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(360, 0);
-    ctx.stroke();
-    ctx.rotate(Math.PI / 6);
-  }
-  // Normalized array factor for eight half-wavelength-spaced elements.
-  ctx.rotate(-Math.PI / 4);
-  ctx.beginPath();
-  for (let i = 0; i <= 3600; i++) {
-    const angle = i * Math.PI / 1800;
-    const phase = Math.PI * Math.sin(angle) / 2;
-    const gain = Math.abs(phase) < 1e-9 ? 1 : Math.abs(Math.sin(8 * phase) / (8 * Math.sin(phase)));
-    const radius = 360 * Math.sqrt(gain);
-    ctx.lineTo(radius * Math.cos(angle), radius * Math.sin(angle));
-  }
-  ctx.closePath();
-  ctx.fillStyle = '#25ac8a55';
-  ctx.fill();
-  ctx.strokeStyle = '#00775e';
-  ctx.lineWidth = 4;
-  ctx.stroke();
-</script>
+  <main>
+    <section>
+      <h2>Summary</h2>
+      <p>I am a third-year undergraduate majoring in Artificial Intelligence at Gachon University. Over the past year as an undergraduate researcher, I gained experience conducting research and writing a paper under my advisor’s guidance. Working directly with wireless communication data while preparing the paper sparked my interest in wireless communications. Going forward, I hope to apply AI to wireless communications and am still exploring which specific research questions to pursue.</p>
+    </section>
+    <section>
+      <h2>Research Interests</h2>
+      <ul>
+        <li>AI for Wireless Communications</li>
+        <li>AI for Radio Access Networks (AI-RAN)</li>
+      </ul>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="row"><strong>Gachon University</strong><span>Seongnam, Korea</span></div>
+      <div class="row"><span>B.E. in Artificial Intelligence</span><span>Mar. 2022 – Present</span></div>
+    </section>
+    <section id="research">
+      <h2>Publication</h2>
+      <p>Seunggyu Han, <strong>Jaeseok Lee</strong>, Wonwoo Jang, Wonjun Lee<sup>*</sup>, and Hoorin Park, “BeamDiff: Sensing-Aware Diffusion for Wi-Fi Beamforming Feedback Augmentation.”</p>
+      <small>* Corresponding author</small>
+    </section>
+    <section id="experience">
+      <h2>Research Projects &amp; Experience</h2>
+      <div class="row"><strong>Service Continuity-Oriented Edge Continuum SW Framework</strong><span>2026</span></div>
+      <p><em>IITP SW StarLab (2023–2030)</em></p>
+      <p>Undergraduate Researcher</p>
+      <ul><li>Assisted with experiments and drafted a subsection of a research paper.</li></ul>
+    </section>
+  </main>
 </body>
 </html>
